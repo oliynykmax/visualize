@@ -1,2 +1,7 @@
 assets/bars.png
 assets/compare-pills.png
+/node_modules/
+/.vercel/
+/.env*
+.wrangler/
+/cli/worker/examples.gen.json

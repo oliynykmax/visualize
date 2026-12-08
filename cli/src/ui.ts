@@ -1,5 +1,6 @@
-import type { Frame } from "./spec";
-import { alpha, WIDTH, HEIGHT } from "./theme";
+import { Buffer } from "node:buffer";
+import type { Frame } from "./spec.js";
+import { alpha, WIDTH, HEIGHT } from "./theme.js";
 
 export type Style = Record<string, string | number>;
 export type Node = { type: string; props: { style?: Style; children?: Child | Child[]; [k: string]: unknown } };

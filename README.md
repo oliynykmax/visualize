@@ -39,6 +39,17 @@ bun run build
 ./dist/visualize --help
 ```
 
+## HTTP API
+
+The hosted API accepts the CLI's JSON specs and returns PNG or SVG. Start at [`/llms.txt`](https://vis.oliinyk.dev/llms.txt). No API key is required.
+
+```sh
+curl -fsS https://vis.oliinyk.dev/v1/check -H 'Content-Type: application/json' --data-binary @examples/compare-pills.json
+curl -fsS https://vis.oliinyk.dev/v1/render -H 'Content-Type: application/json' --data-binary @examples/compare-pills.json -o card.png
+```
+
+The Vercel function uses the same fonts, templates, and native renderer as the CLI. Deploy from the repository root with `bunx vercel deploy --prod`. Run the hosted checks with `cd cli && bun run smoke:api https://vis.oliinyk.dev`. [Vercel configuration](vercel.json)
+
 ## Built-in agent skill
 
 The checked-in instructions for agents are [`SKILL.md`](SKILL.md). The installed CLI prints the same file with:

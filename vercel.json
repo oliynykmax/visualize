@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "bun install --frozen-lockfile",
+  "functions": {
+    "api/visualize.ts": {
+      "includeFiles": "{examples/*.json,references/spec.md,node_modules/@fontsource/*/files/*-normal.woff}",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/visualize?__vis_path=/"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/api/visualize?__vis_path=/:path*"
+    }
+  ]
+}

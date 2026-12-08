@@ -1,7 +1,7 @@
-import { num, ratio } from "../metrics";
-import type { Frame, Reader } from "../spec";
-import { alpha, mix } from "../theme";
-import { INNER_W, div, span, value, type Body } from "../ui";
+import { num, ratio } from "../metrics.js";
+import type { Frame, Reader } from "../spec.js";
+import { alpha, mix } from "../theme.js";
+import { INNER_W, div, span, value, type Body } from "../ui.js";
 
 type Item = { label: string; note?: string; value: number; highlight: boolean; tag?: string };
 

@@ -1,7 +1,7 @@
-import { change, num, ratio, round, type Change, type Metric } from "../metrics";
-import type { Frame, Reader } from "../spec";
-import { WIDTH, alpha, mix } from "../theme";
-import { FRAME_BOTTOM, INNER_W, PAD_X, div, rich, span, type Body } from "../ui";
+import { change, num, ratio, round, type Change, type Metric } from "../metrics.js";
+import type { Frame, Reader } from "../spec.js";
+import { WIDTH, alpha, mix } from "../theme.js";
+import { FRAME_BOTTOM, INNER_W, PAD_X, div, rich, span, type Body } from "../ui.js";
 
 type Side = { label: string; accent?: string };
 type Row = { label: string; note?: string; tag?: string; before: number; after: number; change: Change };

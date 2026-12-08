@@ -1,13 +1,13 @@
-import type { Frame, Reader } from "../spec";
-import type { Body } from "../ui";
-import * as compare from "./compare";
-import * as stats from "./stats";
-import * as bars from "./bars";
-import * as table from "./table";
-import * as columns from "./columns";
-import * as progress from "./progress";
-import * as line from "./line";
-import * as versus from "./versus";
+import type { Frame, Reader } from "../spec.js";
+import type { Body } from "../ui.js";
+import * as compare from "./compare.js";
+import * as stats from "./stats.js";
+import * as bars from "./bars.js";
+import * as table from "./table.js";
+import * as columns from "./columns.js";
+import * as progress from "./progress.js";
+import * as line from "./line.js";
+import * as versus from "./versus.js";
 
 export type Template<M> = {
   parse(r: Reader): M;

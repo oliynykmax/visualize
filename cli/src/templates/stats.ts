@@ -1,7 +1,7 @@
-import { change, num, percent, ratio, round, type Change } from "../metrics";
-import type { Frame, Reader } from "../spec";
-import { ACCENT_CYCLE, accentColor } from "../theme";
-import { MONO, arrow, div, span, value, type Body } from "../ui";
+import { change, num, percent, ratio, round, type Change } from "../metrics.js";
+import type { Frame, Reader } from "../spec.js";
+import { ACCENT_CYCLE, accentColor } from "../theme.js";
+import { MONO, arrow, div, span, value, type Body } from "../ui.js";
 
 type Tile = {
   caption: string;
