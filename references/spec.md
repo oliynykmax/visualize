@@ -132,7 +132,8 @@ Two sides compared row by row. Bars grow out from a center axis, `before` to the
   "highlights": { "title": "Sample launch weekend", "items": [{ "value": "94M", "label": "visitors" }] } }
 ```
 
-- `before` and `after` take a `label` and an optional `accent`. `after` defaults to the card accent and `before` to pink (orange on a pink card).
+- The card has its own look. The background splits at the axis in the two side colors, the title sits centered in a tab at the top, and `highlights` draw as a dark band across the bottom.
+- `before` and `after` take a `label` and an optional `accent`. `after` defaults to the card accent and `before` to the theme's red.
 - `rows`: up to 6. `note` is a small uppercase line under the label and `tag` a short pill beside it, like a metric name.
 - Improved rows show the ratio in the accent. Regressed and unchanged rows show it muted with the word, such as `1.2× slower`.
 - `highlights` is an optional strip of 1–4 tiles under the chart, with an optional `title`. Tile `value`s are text and are shown as given, so use it only for figures that aren't part of the comparison.

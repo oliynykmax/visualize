@@ -75,29 +75,35 @@ export function value(v: string, unit: string | undefined, size: number, color: 
 
 export const PAD_X = 84;
 export const INNER_W = WIDTH - 2 * PAD_X;
+export const FRAME_BOTTOM = 48;
 
-export type Body = { body: Node; align?: "left" | "center" };
+export type Body = { body: Node; align?: "left" | "center"; background?: string; tab?: boolean };
 
-export function frame(f: Frame, { body, align = "left" }: Body): Node {
+export function frame(f: Frame, { body, align = "left", background, tab }: Body): Node {
   const t = f.theme;
   const center = align === "center";
   return div(
     {
       width: WIDTH - 2 * PAD_X,
-      height: HEIGHT - 64 - 48,
+      height: HEIGHT - 64 - FRAME_BOTTOM,
       flexDirection: "column",
       paddingTop: 64,
       paddingRight: PAD_X,
-      paddingBottom: 48,
+      paddingBottom: FRAME_BOTTOM,
       paddingLeft: PAD_X,
       overflow: "hidden",
       backgroundColor: t.bg,
-      backgroundImage: `radial-gradient(circle at ${center ? "50% 40%" : "18% 0%"}, ${alpha(f.accent, t.glow)} 0%, ${alpha(f.accent, 0)} 62%)`,
+      backgroundImage: background ?? `radial-gradient(circle at ${center ? "50% 40%" : "18% 0%"}, ${alpha(f.accent, t.glow)} 0%, ${alpha(f.accent, 0)} 62%)`,
       color: t.fg,
       fontFamily: SANS,
     },
     div(
-      { flexDirection: "column", alignItems: center ? "center" : "flex-start", textAlign: center ? "center" : "left" },
+      {
+        flexDirection: "column",
+        alignItems: center ? "center" : "flex-start",
+        textAlign: center ? "center" : "left",
+        ...(tab ? { alignSelf: "center", marginTop: -64, padding: "30px 64px 22px", backgroundColor: t.bg, borderRadius: "0 0 32px 32px", border: `2px solid ${t.rule}`, borderTop: "none" } : {}),
+      },
       f.eyebrow &&
         span({ fontSize: 19, fontWeight: 700, letterSpacing: 3.4, color: f.accent, marginBottom: 14, textTransform: "uppercase" }, f.eyebrow),
       f.title &&
