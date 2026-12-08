@@ -1,6 +1,6 @@
-import { Reader, SpecError, readFrame } from "./spec";
-import { TEMPLATES, type TemplateName } from "./templates";
-import { frame, type Node } from "./ui";
+import { Reader, SpecError, readFrame } from "./spec.js";
+import { TEMPLATES, type TemplateName } from "./templates/index.js";
+import { frame, type Node } from "./ui.js";
 
 export type Card = { template: TemplateName; node: Node; summary?: unknown; warnings: string[] };
 

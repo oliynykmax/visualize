@@ -1,7 +1,7 @@
-import { num, ratio, relative, round, type Metric } from "../metrics";
-import type { Frame, Reader } from "../spec";
-import { alpha, mix, type Theme } from "../theme";
-import { INNER_W, div, span, type Body } from "../ui";
+import { num, ratio, relative, round, type Metric } from "../metrics.js";
+import type { Frame, Reader } from "../spec.js";
+import { alpha, mix, type Theme } from "../theme.js";
+import { INNER_W, div, span, type Body } from "../ui.js";
 
 type Row = { label: string; note?: string; values: number[] };
 

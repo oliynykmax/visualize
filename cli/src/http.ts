@@ -1,10 +1,10 @@
-import { prepare, SpecError, type Card } from "./card";
-import { HEIGHT, WIDTH } from "./theme";
-import type { Node } from "./ui";
+import { prepare, SpecError, type Card } from "./card.js";
+import { HEIGHT, WIDTH } from "./theme.js";
+import type { Node } from "./ui.js";
 
 type Renderer = {
   toSvg(node: Node): Promise<string>;
-  toPng(node: Node, scale: number): Promise<Uint8Array>;
+  toPng(node: Node, scale: number): Promise<Uint8Array<ArrayBuffer>>;
 };
 
 export const MAX_BODY = 256 * 1024;

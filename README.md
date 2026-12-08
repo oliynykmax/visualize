@@ -41,23 +41,14 @@ bun run build
 
 ## HTTP API
 
-The same templates run as a Cloudflare Worker at <https://vis.oliinyk.dev>, with no key. Start at [`/llms.txt`](https://vis.oliinyk.dev/llms.txt).
+The hosted API accepts the CLI's JSON specs and returns PNG or SVG. Start at [`/llms.txt`](https://vis.oliinyk.dev/llms.txt). No API key is required.
 
 ```sh
 curl -fsS https://vis.oliinyk.dev/v1/check -H 'Content-Type: application/json' --data-binary @examples/compare-pills.json
 curl -fsS https://vis.oliinyk.dev/v1/render -H 'Content-Type: application/json' --data-binary @examples/compare-pills.json -o card.png
 ```
 
-The Worker serves the docs and handles validation and rate limits. A Bun service runs the same renderer as the CLI.
-
-From `cli/`, run `bun install --frozen-lockfile`, then start each service in its own terminal.
-
-```sh
-bun run dev:origin
-bun run dev:worker
-```
-
-Compare every example against the CLI with `bun run smoke:worker http://localhost:8787`. [Deployment guide](cli/deploy/README.md)
+The Vercel function uses the same fonts, templates, and native renderer as the CLI. Deploy from the repository root with `bunx vercel deploy --prod`. Run the hosted checks with `cd cli && bun run smoke:api https://vis.oliinyk.dev`. [Vercel configuration](vercel.json)
 
 ## Built-in agent skill
 

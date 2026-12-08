@@ -1,6 +1,6 @@
-import { TEMPLATES } from "./templates";
-import { METRIC_KINDS, metric } from "./metrics";
-import { ACCENTS } from "./theme";
+import { TEMPLATES } from "./templates/index.js";
+import { METRIC_KINDS, metric } from "./metrics.js";
+import { ACCENTS } from "./theme.js";
 
 export function catalog() {
   return {

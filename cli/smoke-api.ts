@@ -1,12 +1,12 @@
-// Usage: bun worker/smoke.ts BASE_URL
-// Hits a running Worker (wrangler dev or production) and compares every example against the native CLI renderer.
+// Usage: bun smoke-api.ts BASE_URL
+// Calls a running API and compares every example against the native CLI renderer.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { prepare } from "../src/card";
-import { toPng, toSvg } from "../src/render";
+import { prepare } from "./src/card";
+import { toPng, toSvg } from "./src/render";
 
 const base = (process.argv[2] ?? "http://localhost:8787").replace(/\/$/, "");
-const dir = join(import.meta.dir, "../../examples");
+const dir = join(import.meta.dir, "../examples");
 let failed = 0;
 
 function expect(ok: boolean, what: string, detail?: unknown) {

@@ -1,7 +1,7 @@
-import { num } from "../metrics";
-import type { Frame, Reader } from "../spec";
-import { alpha, mix } from "../theme";
-import { INNER_W, div, span, svgImg, value, type Body, type Node } from "../ui";
+import { num } from "../metrics.js";
+import type { Frame, Reader } from "../spec.js";
+import { alpha, mix } from "../theme.js";
+import { INNER_W, div, span, svgImg, value, type Body, type Node } from "../ui.js";
 
 type Series = { name: string; values: number[]; highlight: boolean };
 

@@ -1,5 +1,5 @@
-import { METRIC_KINDS, metric, type Metric, type MetricKind, type Better } from "./metrics";
-import { ACCENTS, THEMES, accentColor, type Theme, type ThemeName } from "./theme";
+import { METRIC_KINDS, metric, type Metric, type MetricKind, type Better } from "./metrics.js";
+import { ACCENTS, THEMES, accentColor, type Theme, type ThemeName } from "./theme.js";
 
 export class SpecError extends Error {
   constructor(

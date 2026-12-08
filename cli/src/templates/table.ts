@@ -1,6 +1,6 @@
-import { num, signedPercent, type Metric } from "../metrics";
-import type { Frame, Reader } from "../spec";
-import { INNER_W, MONO, div, span, type Body, type Node } from "../ui";
+import { num, signedPercent, type Metric } from "../metrics.js";
+import type { Frame, Reader } from "../spec.js";
+import { INNER_W, MONO, div, span, type Body, type Node } from "../ui.js";
 
 type Column = { label: string; sub?: string };
 type Cell = number | string | null;

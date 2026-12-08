@@ -1,6 +1,6 @@
-import { num } from "../metrics";
-import type { Frame, Reader } from "../spec";
-import { INNER_W, MONO, div, span, svgImg, type Body, type Node } from "../ui";
+import { num } from "../metrics.js";
+import type { Frame, Reader } from "../spec.js";
+import { INNER_W, MONO, div, span, svgImg, type Body, type Node } from "../ui.js";
 
 type Item = { label: string; passed: number; total: number };
 

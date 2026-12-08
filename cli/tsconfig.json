@@ -26,9 +26,5 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false
-  },
-  "include": ["**/*"],
-  // The Worker has its own project in worker/; its Bun-side scripts belong here.
-  "exclude": ["worker", "node_modules", "dist"],
-  "files": ["worker/smoke.ts", "worker/examples.ts", "worker/modules.d.ts"]
+  }
 }

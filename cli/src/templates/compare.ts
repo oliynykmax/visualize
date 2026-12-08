@@ -1,7 +1,7 @@
-import { change, num, percent, ratio, round, type Change, type Metric } from "../metrics";
-import type { Frame, Reader } from "../spec";
-import { alpha, mix } from "../theme";
-import { INNER_W, arrow, div, span, svgImg, value, type Body, type Node } from "../ui";
+import { change, num, percent, ratio, round, type Change, type Metric } from "../metrics.js";
+import type { Frame, Reader } from "../spec.js";
+import { alpha, mix } from "../theme.js";
+import { INNER_W, arrow, div, span, svgImg, value, type Body, type Node } from "../ui.js";
 
 const LAYOUTS = ["pills", "bar", "ring", "stack"] as const;
 const HEROES = ["delta", "ratio", "percent"] as const;

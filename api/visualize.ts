@@ -1,42 +1,21 @@
-import { catalog } from "../src/catalog";
-import { HEIGHT } from "../src/theme";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { catalog } from "../cli/src/catalog.js";
+import { HEIGHT } from "../cli/src/theme.js";
 import {
   CORS, DOCS_CACHE, DEFAULT_SCALE, MAX_BATCH, MAX_BODY, MAX_SCALE, MIN_SCALE,
-  HttpError, check, errorResponse, json, renderOptions, text, tooLarge,
-} from "../src/http";
-import spec from "../../references/spec.md";
-import examples from "./examples.gen.json";
+  HttpError, check, errorResponse, json, render, text,
+} from "../cli/src/http.js";
+import { toPng, toSvg } from "../cli/src/render.js";
 
-type Env = {
-  RENDER_LIMITER: RateLimit;
-  RENDER_ORIGIN: string;
-  RENDER_TOKEN?: string;
-};
-
-const EXAMPLES: Record<string, unknown> = examples;
-
-async function render(request: Request, url: URL, env: Env): Promise<Response> {
-  renderOptions(url);
-  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) throw tooLarge();
-  const { success } = await env.RENDER_LIMITER.limit({ key: request.headers.get("cf-connecting-ip") ?? "unknown" });
-  if (!success) throw new HttpError(429, [{ message: "too many renders from this address, retry in a minute" }], { "retry-after": "60" });
-
-  const origin = new URL(env.RENDER_ORIGIN);
-  origin.search = url.search;
-  const headers = new Headers();
-  if (env.RENDER_TOKEN) headers.set("authorization", "Bearer " + env.RENDER_TOKEN);
-  let response: Response;
-  try {
-    response = await fetch(origin, { method: "POST", headers, body: request.body, redirect: "manual" });
-  } catch {
-    throw new HttpError(503, [{ message: "rendering is temporarily unavailable" }]);
-  }
-  if (response.status === 401 || response.status >= 500 || (response.status >= 300 && response.status < 400)) {
-    console.error("Render origin response", response.status);
-    throw new HttpError(503, [{ message: "rendering is temporarily unavailable" }]);
-  }
-  return response;
-}
+const ROOT = process.cwd();
+const EXAMPLE_DIR = join(ROOT, "examples");
+const EXAMPLES: Record<string, unknown> = Object.fromEntries(
+  readdirSync(EXAMPLE_DIR).filter((file) => file.endsWith(".json")).sort().map((file) => [
+    file.slice(0, -5),
+    JSON.parse(readFileSync(join(EXAMPLE_DIR, file), "utf8")),
+  ]),
+);
 
 function templates(origin: string) {
   return {
@@ -63,7 +42,7 @@ Pass raw before and after values. The API derives deltas, ratios and percentages
 - GET ${origin}/spec.md — every field of every template.
 - GET ${origin}/openapi.json — OpenAPI 3.1 description.
 
-Bodies are capped at ${MAX_BODY / 1024} KiB. Renders are rate limited per IP; a 429 carries Retry-After. The API does not store or cache rendered cards. If the header is too large, use \`/v1/check\` for full metadata.
+Bodies are capped at ${MAX_BODY / 1024} KiB. The API does not store or cache rendered cards. If the header is too large, use \`/v1/check\` for full metadata.
 
 ## Use
 
@@ -141,8 +120,6 @@ function openapi(origin: string) {
             "400": errors,
             "413": errors,
             "422": errors,
-            "429": { ...errors, description: "Rate limited or busy. See Retry-After." },
-            "503": { ...errors, description: "The renderer is temporarily unavailable" },
           },
         },
       },
@@ -156,19 +133,20 @@ function openapi(origin: string) {
   };
 }
 
-async function route(request: Request, env: Env): Promise<Response> {
+async function route(request: Request): Promise<Response> {
   const url = new URL(request.url);
-  const { pathname: path } = url;
+  const path = url.pathname === "/api/visualize" ? url.searchParams.get("__vis_path") ?? "/" : url.pathname;
   const method = request.method;
   if (method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (path === "/v1/check" || path === "/v1/render") {
     if (method !== "POST") throw new HttpError(405, [{ message: `${path} takes POST with a JSON body` }], { allow: "POST, OPTIONS" });
-    return path === "/v1/check" ? check(request) : render(request, url, env);
+    if (path === "/v1/check") return check(request);
+    return render(request, { toPng, toSvg });
   }
   if (method !== "GET" && method !== "HEAD") throw new HttpError(405, [{ message: `${path} takes GET` }], { allow: "GET, HEAD, OPTIONS" });
   const origin = url.origin;
   if (path === "/" || path === "/llms.txt") return text(llms(origin), "text/plain");
-  if (path === "/spec.md") return text(spec, "text/markdown");
+  if (path === "/spec.md") return text(readFileSync(join(ROOT, "references/spec.md"), "utf8"), "text/markdown");
   if (path === "/openapi.json") return json(openapi(origin), 200, DOCS_CACHE);
   if (path === "/v1/templates") return json(templates(origin), 200, DOCS_CACHE);
   const example = /^\/examples\/([\w-]+)\.json$/.exec(path)?.[1];
@@ -177,11 +155,11 @@ async function route(request: Request, env: Env): Promise<Response> {
 }
 
 export default {
-  async fetch(request, env): Promise<Response> {
+  async fetch(request: Request): Promise<Response> {
     try {
-      return await route(request, env);
-    } catch (e) {
-      return errorResponse(e);
+      return await route(request);
+    } catch (error) {
+      return errorResponse(error);
     }
   },
-} satisfies ExportedHandler<Env>;
+};
