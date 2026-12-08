@@ -60,7 +60,7 @@ const cases: [string, Response, number][] = [
   ["batch over 20", await post("/v1/check", `[${Array(21).fill(one).join(",")}]`), 422],
   ["body over 256 KiB", await post("/v1/check", `{"template":"line","pad":"${"x".repeat(300_000)}"}`), 413],
   ["scale below one pixel", await post("/v1/render?scale=0.00001", one), 400],
-  ["scale above 4", await post("/v1/render?scale=5", one), 400],
+  ["scale above 2", await post("/v1/render?scale=3", one), 400],
   ["format gif", await post("/v1/render?format=gif", one), 400],
   ["GET on render", await fetch(base + "/v1/render"), 405],
   ["unknown example", await fetch(base + "/examples/constructor.json"), 404],

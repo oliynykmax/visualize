@@ -11,7 +11,7 @@ export const MAX_BODY = 256 * 1024;
 export const MAX_BATCH = 20;
 export const DEFAULT_SCALE = 2;
 export const MIN_SCALE = 1 / HEIGHT;
-export const MAX_SCALE = 4;
+export const MAX_SCALE = 2;
 const MAX_METADATA = 4096;
 export const CORS = {
   "access-control-allow-origin": "*",
