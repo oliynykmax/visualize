@@ -1,0 +1,5 @@
+handle /visualize/render {
+	reverse_proxy 127.0.0.1:8794 {
+		header_down -Server
+	}
+}

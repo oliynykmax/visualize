@@ -39,6 +39,26 @@ bun run build
 ./dist/visualize --help
 ```
 
+## HTTP API
+
+The same templates run as a Cloudflare Worker at <https://vis.oliinyk.dev>, with no key. Start at [`/llms.txt`](https://vis.oliinyk.dev/llms.txt).
+
+```sh
+curl -fsS https://vis.oliinyk.dev/v1/check -H 'Content-Type: application/json' --data-binary @examples/compare-pills.json
+curl -fsS https://vis.oliinyk.dev/v1/render -H 'Content-Type: application/json' --data-binary @examples/compare-pills.json -o card.png
+```
+
+The Worker serves the docs and handles validation and rate limits. A Bun service runs the same renderer as the CLI.
+
+From `cli/`, run `bun install --frozen-lockfile`, then start each service in its own terminal.
+
+```sh
+bun run dev:origin
+bun run dev:worker
+```
+
+Compare every example against the CLI with `bun run smoke:worker http://localhost:8787`. [Deployment guide](cli/deploy/README.md)
+
 ## Built-in agent skill
 
 The checked-in instructions for agents are [`SKILL.md`](SKILL.md). The installed CLI prints the same file with:

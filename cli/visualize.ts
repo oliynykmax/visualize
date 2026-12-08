@@ -2,10 +2,9 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, dirname, basename, join } from "node:path";
 import { homedir } from "node:os";
-import { prepare, toPng, toSvg, SpecError, type Card } from "./src/render";
-import { TEMPLATES } from "./src/templates";
-import { METRIC_KINDS, metric } from "./src/metrics";
-import { ACCENTS } from "./src/theme";
+import { prepare, SpecError, type Card } from "./src/card";
+import { toPng, toSvg } from "./src/render";
+import { catalog } from "./src/catalog";
 
 const EXAMPLES = resolve(import.meta.dir, "../examples");
 const SKILL = Bun.isStandaloneExecutable
@@ -150,17 +149,7 @@ if (!(opts.scale > 0 && opts.scale <= 4)) failure("--scale must be above 0 and a
 
 try {
   if (flag(args, "--list")) {
-    emit({
-      ok: true,
-      templates: {
-        compare: { layouts: ["pills", "bar", "ring", "stack"], heroes: ["delta", "ratio", "percent"] },
-        ...Object.fromEntries(Object.keys(TEMPLATES).filter((t) => t !== "compare").map((t) => [t, {}])),
-      },
-      metrics: Object.fromEntries(METRIC_KINDS.map((k) => [k, { better: metric(k).better, words: metric(k).words }])),
-      accents: Object.keys(ACCENTS),
-      themes: ["dark", "cream"],
-      examples: examples(),
-    });
+    emit({ ok: true, ...catalog(), examples: examples() });
   }
   const example = take(args, "--example");
   if (example !== undefined) {

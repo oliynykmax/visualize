@@ -1,7 +1,8 @@
 import { test, expect } from "bun:test";
 import { readFileSync, readdirSync, mkdtempSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { build, prepare, toPng, SpecError } from "./src/render";
+import { build, prepare, SpecError } from "./src/card";
+import { toPng } from "./src/render";
 import type { Node } from "./src/ui";
 
 const EXAMPLES = join(import.meta.dir, "../examples");

@@ -1,0 +1,19 @@
+[Unit]
+Description=Visualize card renderer
+After=network.target
+
+[Service]
+Type=exec
+ExecStart=/opt/visualize/visualize-origin
+DynamicUser=yes
+LoadCredential=render-token-sha256:/etc/visualize/render-token-sha256
+MemoryMax=448M
+CPUWeight=20
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

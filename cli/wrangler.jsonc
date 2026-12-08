@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "visualize",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-30",
+  "routes": [{ "pattern": "vis.oliinyk.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "build": {
+    "command": "bun worker/examples.ts",
+    "watch_dir": "../examples"
+  },
+  "rules": [
+    { "type": "Text", "globs": ["**/*.md"], "fallthrough": true }
+  ],
+  "ratelimits": [
+    { "name": "RENDER_LIMITER", "namespace_id": "4801", "simple": { "limit": 30, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

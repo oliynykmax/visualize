@@ -2,15 +2,25 @@
   "name": "@oliynykmax/visualize",
   "version": "0.1.0",
   "description": "Render benchmark and change cards from a JSON specification.",
-  "bin": { "visualize": "./visualize.ts" },
+  "bin": {
+    "visualize": "./visualize.ts"
+  },
   "type": "module",
   "scripts": {
     "build": "mkdir -p dist && bun build --compile --aot --strip --format=esm --asset=../SKILL.md --outfile dist/visualize visualize.ts",
     "test": "bun test",
-    "typecheck": "bun check"
+    "check": "bun check --no-script && bun check --no-script -p worker",
+    "typecheck": "bun check",
+    "dev:origin": "bun origin.ts --local",
+    "dev:worker": "wrangler dev --var RENDER_ORIGIN:http://127.0.0.1:8794/",
+    "build:origin": "mkdir -p dist && bun build --compile --outfile dist/visualize-origin origin.ts",
+    "deploy:worker": "wrangler deploy",
+    "smoke:worker": "bun worker/smoke.ts"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/bun": "latest",
+    "wrangler": "4.167.0"
   },
   "peerDependencies": {
     "typescript": "^7"
