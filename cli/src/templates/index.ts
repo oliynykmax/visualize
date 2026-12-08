@@ -7,6 +7,7 @@ import * as table from "./table";
 import * as columns from "./columns";
 import * as progress from "./progress";
 import * as line from "./line";
+import * as versus from "./versus";
 
 export type Template<M> = {
   parse(r: Reader): M;
@@ -15,7 +16,7 @@ export type Template<M> = {
   summary?(m: M): unknown;
 };
 
-const registry = { compare, stats, bars, table, columns, progress, line };
+const registry = { compare, stats, bars, table, columns, progress, line, versus };
 
 export type TemplateName = keyof typeof registry;
 

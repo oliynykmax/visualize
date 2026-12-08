@@ -31,6 +31,7 @@ Every field: [references/spec.md](references/spec.md). One spec per template and
 | One before → after value | `compare` (`layout`: `pills`, `bar`, `ring`, `stack`) |
 | 1–4 before → after values from one change | `stats` |
 | Benchmarks × 1–4 series | `bars` |
+| Rows × two sides (old vs new), with optional headline figures | `versus` |
 | Rows × up to 7 columns, exact values | `table` |
 | 2–10 single values or multipliers | `columns` |
 | passed / total | `progress` |

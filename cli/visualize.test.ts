@@ -55,6 +55,26 @@ test("bars word a slower hero series as slower", () => {
   expect(card.summary).toEqual([{ label: "x", ratio: 3, direction: "regressed" }]);
 });
 
+test("versus computes each row's ratio and words only rows that did not improve", () => {
+  const card = prepare({
+    template: "versus",
+    unit: "s",
+    before: { label: "old" },
+    after: { label: "new" },
+    rows: [
+      { label: "a", before: 2.18, after: 0.6 },
+      { label: "b", before: 1, after: 2 },
+    ],
+  });
+  const t = texts(card.node);
+  expect(t).toEqual(expect.arrayContaining(["3.6×", "2.18 s", "0.6 s", "2.0×", "slower"]));
+  expect(t).not.toContain("faster");
+  expect(card.summary).toEqual([
+    { label: "a", ratio: 3.633, direction: "improved" },
+    { label: "b", ratio: 2, direction: "regressed" },
+  ]);
+});
+
 test("unknown fields and text that may overflow come back as warnings", () => {
   const card = prepare({ ...ci(42, 20), befor: 1, title: "x".repeat(80), after: { label: "new", value: 20, colour: "red" } });
   expect(card.warnings).toEqual(

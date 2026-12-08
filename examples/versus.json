@@ -1,0 +1,27 @@
+{
+  "template": "versus",
+  "accent": "green",
+  "title": "Sample page load times",
+  "subtitle": "Median first paint per page, shorter is faster",
+  "metric": "time",
+  "unit": "s",
+  "before": { "label": "old renderer" },
+  "after": { "label": "new renderer" },
+  "rows": [
+    { "label": "Outdoor apparel", "note": "collection", "tag": "FCP", "before": 2.18, "after": 0.6 },
+    { "label": "Footwear", "note": "collection", "tag": "FCP", "before": 2.5, "after": 0.74 },
+    { "label": "Wool apparel", "note": "collection", "tag": "FCP", "before": 1.6, "after": 0.52 },
+    { "label": "Phone accessories", "note": "product", "tag": "FCP", "before": 2.72, "after": 1.16 },
+    { "label": "Outdoor apparel", "note": "4-step journey", "tag": "LCP", "before": 3.36, "after": 1.45 }
+  ],
+  "highlights": {
+    "title": "Sample launch weekend",
+    "items": [
+      { "value": "80B", "label": "requests served" },
+      { "value": "94M", "label": "visitors" },
+      { "value": "6.8K", "label": "peak orders a minute" },
+      { "value": "13.1M", "label": "peak requests a second" }
+    ]
+  },
+  "footnote": "Illustrative data generated for this example"
+}

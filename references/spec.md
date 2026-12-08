@@ -8,7 +8,7 @@ Unknown fields are ignored and reported in `warnings`. Text longer than roughly 
 
 | Field | Default | Meaning |
 |---|---|---|
-| `template` | required | `compare`, `stats`, `bars`, `table`, `columns`, `progress`, `line` |
+| `template` | required | `compare`, `stats`, `bars`, `table`, `columns`, `progress`, `line`, `versus` |
 | `theme` | `dark` | `dark` (near-black with accent glow) or `cream` |
 | `accent` | `blue` | `blue`, `pink`, `green`, `violet`, `orange`, `yellow`, `teal`, or `#rrggbb` |
 | `eyebrow` | none | small uppercase line above the title |
@@ -17,7 +17,7 @@ Unknown fields are ignored and reported in `warnings`. Text longer than roughly 
 | `footnote` | none | methodology line at the bottom left: machine, runs, versions, date |
 | `source` | none | monospace bottom-right text: the command or file that produced the numbers |
 
-Metric fields, used by `compare`, `stats` tiles, `bars` and `table`:
+Metric fields, used by `compare`, `stats` tiles, `bars`, `table` and `versus`:
 
 | `metric` | better | improved | regressed |
 |---|---|---|---|
@@ -120,3 +120,20 @@ Series over an ordered x axis.
 - One series is highlighted (accent, glow, area fill). It defaults to the first series.
 - Without `hero`, each series' last value is labelled on the right. With `hero: { value, unit?, caption? }`, a big number replaces those labels.
 - `yMin` defaults to 0.
+
+## versus
+
+Two sides compared row by row. Bars grow out from a center axis, `before` to the left and `after` to the right, on one shared scale. A faint track behind each `after` bar shows the `before` length. The ratio on the right is computed per row.
+
+```json
+{ "template": "versus", "metric": "time", "unit": "s",
+  "before": { "label": "old renderer" }, "after": { "label": "new renderer" },
+  "rows": [{ "label": "Footwear", "note": "collection", "tag": "FCP", "before": 2.5, "after": 0.74 }],
+  "highlights": { "title": "Sample launch weekend", "items": [{ "value": "94M", "label": "visitors" }] } }
+```
+
+- `before` and `after` take a `label` and an optional `accent`. `after` defaults to the card accent and `before` to pink (orange on a pink card).
+- `rows`: up to 6. `note` is a small uppercase line under the label and `tag` a short pill beside it, like a metric name.
+- Improved rows show the ratio in the accent. Regressed and unchanged rows show it muted with the word, such as `1.2× slower`.
+- `highlights` is an optional strip of 1–4 tiles under the chart, with an optional `title`. Tile `value`s are text and are shown as given, so use it only for figures that aren't part of the comparison.
+- `title` defaults to `~before~ → *after*`.
