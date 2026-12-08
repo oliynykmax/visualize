@@ -9,7 +9,7 @@ Unknown fields are ignored and reported in `warnings`. Text longer than roughly 
 | Field | Default | Meaning |
 |---|---|---|
 | `template` | required | `compare`, `stats`, `bars`, `table`, `columns`, `progress`, `line` |
-| `theme` | `dark` | `dark` (near-black with accent glow) or `cream` |
+| `theme` | `dark` | `dark` (near-black) or `cream` |
 | `accent` | `blue` | `blue`, `pink`, `green`, `violet`, `orange`, `yellow`, `teal`, or `#rrggbb` |
 | `eyebrow` | none | small uppercase line above the title |
 | `title` | none | headline. `*text*` is accent, `~text~` is muted, `→` draws an arrow |
@@ -117,6 +117,6 @@ Series over an ordered x axis.
 ```
 
 - `x` labels: one per point. Empty strings skip a tick.
-- One series is highlighted (accent, glow, area fill). It defaults to the first series.
+- One series is highlighted (accent, area fill). It defaults to the first series.
 - Without `hero`, each series' last value is labelled on the right. With `hero: { value, unit?, caption? }`, a big number replaces those labels.
 - `yMin` defaults to 0.

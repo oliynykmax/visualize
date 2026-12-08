@@ -1,6 +1,6 @@
 import { change, num, percent, ratio, round, type Change, type Metric } from "../metrics";
 import type { Frame, Reader } from "../spec";
-import { alpha, mix } from "../theme";
+import { alpha } from "../theme";
 import { INNER_W, arrow, div, span, svgImg, value, type Body, type Node } from "../ui";
 
 const LAYOUTS = ["pills", "bar", "ring", "stack"] as const;
@@ -96,8 +96,6 @@ function pill(side: Side, m: Compare, f: Frame, active: boolean): Node {
       borderRadius: 999,
       border: `3px solid ${active ? "transparent" : alpha(t.muted, 0.6)}`,
       backgroundColor: active ? f.accent : t.panel,
-      backgroundImage: active ? `linear-gradient(90deg, ${f.accent}, ${mix(f.accent, "#ffffff", 0.35)})` : "none",
-      boxShadow: active ? `0 0 28px ${alpha(f.accent, 0.45)}` : "none",
       color: active ? "#0b0d12" : t.muted,
     },
     span({ fontSize: 46, fontWeight: 700, marginRight: 22 }, side.label),
@@ -142,17 +140,16 @@ function bar(m: Compare, f: Frame): Body {
           height: 76,
           borderRadius: 18,
           border: `3px solid ${alpha(t.muted, 0.5)}`,
+          backgroundColor: lower ? "transparent" : f.accent,
           backgroundImage: lower
             ? `repeating-linear-gradient(135deg, ${alpha(t.muted, 0.28)} 0px, ${alpha(t.muted, 0.28)} 3px, transparent 3px, transparent 26px)`
-            : `linear-gradient(90deg, ${f.accent}, ${mix(f.accent, "#ffffff", 0.3)})`,
+            : "none",
         },
         div({
           width: Math.round((track - 6) * fill),
           height: 70,
           borderRadius: 15,
           backgroundColor: lower ? f.accent : t.faint,
-          backgroundImage: lower ? `linear-gradient(90deg, ${f.accent}, ${mix(f.accent, "#ffffff", 0.35)})` : "none",
-          boxShadow: lower ? `0 0 24px ${alpha(f.accent, 0.4)}` : "none",
         }),
       ),
       label(fillSide, lower ? f.accent : t.muted),
@@ -169,9 +166,8 @@ function arc(fraction: number, size: number, stroke: number, color: string, trac
   const y = c - r * Math.cos(a);
   const large = a > Math.PI ? 1 : 0;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${color}"/><stop offset="1" stop-color="${mix(color, "#ffffff", 0.45)}"/></linearGradient></defs>
 <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${track}" stroke-width="${stroke}"/>
-<path d="M ${c} ${c - r} A ${r} ${r} 0 ${large} 1 ${x} ${y}" fill="none" stroke="url(#g)" stroke-width="${stroke}" stroke-linecap="round"/>
+<path d="M ${c} ${c - r} A ${r} ${r} 0 ${large} 1 ${x} ${y}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round"/>
 </svg>`;
 }
 

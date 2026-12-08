@@ -1,6 +1,6 @@
 import { num, ratio } from "../metrics";
 import type { Frame, Reader } from "../spec";
-import { alpha, mix } from "../theme";
+import { alpha } from "../theme";
 import { INNER_W, div, span, value, type Body } from "../ui";
 
 type Item = { label: string; note?: string; value: number; highlight: boolean; tag?: string };
@@ -57,7 +57,6 @@ export function render(m: Columns, f: Frame): Body {
                 borderTopLeftRadius: 10,
                 borderTopRightRadius: 10,
                 backgroundColor: color,
-                backgroundImage: it.highlight ? `linear-gradient(180deg, ${mix(f.accent, "#ffffff", 0.25)}, ${f.accent})` : "none",
                 alignItems: "center",
                 justifyContent: "center",
                 padding: 10,

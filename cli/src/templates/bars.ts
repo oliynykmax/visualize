@@ -99,7 +99,6 @@ export function render(m: Bars, f: Frame): Body {
                     height: thick,
                     borderRadius: 4,
                     backgroundColor: colors[i],
-                    backgroundImage: i === 0 ? `linear-gradient(90deg, ${f.accent}, ${mix(f.accent, "#ffffff", 0.45)})` : "none",
                   }),
                   span(
                     { fontSize: Math.max(15, Math.min(20, thick)), marginLeft: 10, color: i === 0 ? t.fg : t.muted, fontWeight: i === 0 ? 700 : 500 },

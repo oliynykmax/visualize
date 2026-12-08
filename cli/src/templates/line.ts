@@ -91,13 +91,11 @@ export function render(m: Line, f: Frame): Body {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${-pad} ${-pad} ${W} ${H}">
 <defs>
 <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f.accent}" stop-opacity="0.28"/><stop offset="1" stop-color="${f.accent}" stop-opacity="0"/></linearGradient>
-<filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
 </defs>
 ${ticks.map((v) => `<line x1="0" x2="${PW}" y1="${Y(v)}" y2="${Y(v)}" stroke="${t.rule}" stroke-width="1.5"/>`).join("")}
 <path d="${area}" fill="url(#a)"/>
 ${m.threshold ? `<line x1="0" x2="${PW}" y1="${Y(m.threshold.value)}" y2="${Y(m.threshold.value)}" stroke="${alpha(t.fg, 0.7)}" stroke-width="2.5" stroke-dasharray="12 10"/>` : ""}
 ${m.series.map((s, i) => (s.highlight ? "" : `<path d="${path(s)}" fill="none" stroke="${color(s, i)}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`)).join("")}
-<path d="${path(hl)}" fill="none" stroke="${f.accent}" stroke-width="10" opacity="0.6" filter="url(#g)"/>
 <path d="${path(hl)}" fill="none" stroke="${f.accent}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 ${m.annotations.map((a) => `<circle cx="${X(a.at)}" cy="${Y(m.series[a.series].values[a.at])}" r="8" fill="${t.bg}" stroke="${color(m.series[a.series], a.series)}" stroke-width="4"/>`).join("")}
 <circle cx="${X(n - 1)}" cy="${Y(hl.values[n - 1])}" r="22" fill="${alpha(f.accent, 0.25)}"/>

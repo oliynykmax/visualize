@@ -1,5 +1,5 @@
 import type { Frame } from "./spec";
-import { alpha, WIDTH, HEIGHT } from "./theme";
+import { WIDTH, HEIGHT } from "./theme";
 
 export type Style = Record<string, string | number>;
 export type Node = { type: string; props: { style?: Style; children?: Child | Child[]; [k: string]: unknown } };
@@ -92,7 +92,6 @@ export function frame(f: Frame, { body, align = "left" }: Body): Node {
       paddingLeft: PAD_X,
       overflow: "hidden",
       backgroundColor: t.bg,
-      backgroundImage: `radial-gradient(circle at ${center ? "50% 40%" : "18% 0%"}, ${alpha(f.accent, t.glow)} 0%, ${alpha(f.accent, 0)} 62%)`,
       color: t.fg,
       fontFamily: SANS,
     },

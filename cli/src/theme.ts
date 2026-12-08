@@ -9,7 +9,6 @@ export type Theme = {
   rule: string;
   good: string;
   bad: string;
-  glow: number;
 };
 
 export const THEMES: Record<ThemeName, Theme> = {
@@ -22,7 +21,6 @@ export const THEMES: Record<ThemeName, Theme> = {
     rule: "rgba(255,255,255,0.09)",
     good: "#3ee09a",
     bad: "#ff6b6b",
-    glow: 0.22,
   },
   cream: {
     bg: "#faf4e8",
@@ -33,7 +31,6 @@ export const THEMES: Record<ThemeName, Theme> = {
     rule: "rgba(60,40,10,0.12)",
     good: "#12a36b",
     bad: "#d94848",
-    glow: 0.14,
   },
 };
 
