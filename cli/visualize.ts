@@ -3,7 +3,6 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 
 import { resolve, dirname, basename, join } from "node:path";
 import { homedir } from "node:os";
 import { prepare, SpecError, type Card } from "./src/card";
-import { toPng, toSvg } from "./src/render";
 import { catalog } from "./src/catalog";
 
 const EXAMPLES = resolve(import.meta.dir, "../examples");
@@ -108,6 +107,7 @@ function outputs(n: number, opts: Opts, file?: string): string[] {
 }
 
 async function render(cards: Card[], files: string[], opts: Opts) {
+  const { toPng, toSvg } = await import("./src/render");
   const results = [];
   for (const [i, card] of cards.entries()) {
     const out = files[i];
