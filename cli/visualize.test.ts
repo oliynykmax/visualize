@@ -1,7 +1,7 @@
 import { test, expect } from "bun:test";
 import { readFileSync, readdirSync, mkdtempSync, existsSync } from "node:fs";
-import { join } from "node:path";
-import { build, prepare, SpecError } from "./src/card";
+import { join, resolve } from "node:path";
+import { build, prepare } from "./src/card";
 import { toPng } from "./src/render";
 import type { Node } from "./src/ui";
 
@@ -134,8 +134,11 @@ test.each(examples)("example %s renders a 3200x1800 PNG in both themes", async (
   }
 });
 
+const cliCommand = process.env.VISUALIZE_BIN
+  ? [resolve(process.env.VISUALIZE_BIN)]
+  : [process.execPath, join(import.meta.dir, "visualize.ts")];
 const cli = (...args: string[]) => {
-  const p = Bun.spawnSync(["bun", join(import.meta.dir, "visualize.ts"), ...args]);
+  const p = Bun.spawnSync([...cliCommand, ...args]);
   return { code: p.exitCode, out: JSON.parse(p.stdout.toString()) };
 };
 
@@ -165,12 +168,27 @@ test("the CLI reports every invalid card at once, writes nothing and exits 2", (
 
 test("--check validates without writing and --example prints a usable spec", () => {
   expect(cli("--check", JSON.stringify(ci(5.2, 3.1)))).toMatchObject({ code: 0, out: { ok: true, cards: [{ summary: { hero: "2.1 s faster" } }] } });
-  const ex = Bun.spawnSync(["bun", join(import.meta.dir, "visualize.ts"), "--example", "bars"]);
+  const ex = Bun.spawnSync([...cliCommand, "--example", "bars"]);
   expect(JSON.parse(ex.stdout.toString()).template).toBe("bars");
 });
 
 test("--skill prints the checked-in agent instructions", () => {
-  const result = Bun.spawnSync(["bun", join(import.meta.dir, "visualize.ts"), "--skill"]);
+  const result = Bun.spawnSync([...cliCommand, "--skill"]);
   expect(result.exitCode).toBe(0);
   expect(result.stdout.toString()).toContain("name: visualize");
+});
+
+
+test("--list includes every bundled example", () => {
+  const result = cli("--list");
+  expect(result.code).toBe(0);
+  expect(Object.keys(result.out.examples).sort()).toEqual(examples.map(([file]) => file.replace(/\.json$/, "")).sort());
+});
+
+test("--examples renders all bundled specs as SVG", () => {
+  const dir = mkdtempSync(join(process.env.TMPDIR ?? "/tmp", "visualize-examples-"));
+  const result = cli("--examples", dir, "--svg");
+  expect(result.code).toBe(0);
+  expect(result.out.cards).toHaveLength(examples.length);
+  expect(readdirSync(dir).sort()).toEqual(examples.map(([file]) => file.replace(/\.json$/, ".svg")).sort());
 });

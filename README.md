@@ -11,6 +11,8 @@ _The cards above use illustrative data generated for this README._
 
 ## Install
 
+Requires [Bun 1.5](https://bun.com/blog/bun-v1.5) (the CLI pins 1.5.0). The built-in checker, linter and formatter need no separate TypeScript toolchain.
+
 ```sh
 git clone https://github.com/oliynykmax/visualize.git
 cd visualize/cli
@@ -31,7 +33,7 @@ visualize --examples /tmp/visualize-examples
 
 ## Build a standalone CLI
 
-Build the standard local distribution with Bun's compiler. The resulting executable uses Bun Canary's ahead-of-time compiler with stripping and embeds the agent skill.
+Build the standard local distribution with Bun's compiler. The executable uses Bun 1.5's `bun compile` ahead-of-time compiler with runtime trimming. It embeds the agent skill and example specs, so it can run from a directory without the checkout or installed packages.
 
 ```sh
 cd cli
@@ -64,4 +66,7 @@ visualize --skill
 cd cli
 bun test
 bun check
+bun run lint
+bun run format # optional formatting
+bun run test:standalone # build and exercise the binary
 ```

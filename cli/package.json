@@ -7,21 +7,25 @@
   },
   "type": "module",
   "scripts": {
-    "build": "mkdir -p dist && bun build --compile --aot --strip --format=esm --asset=../SKILL.md --outfile dist/visualize visualize.ts",
+    "build": "mkdir -p dist && bun compile --trim --format=esm --asset=../SKILL.md --asset=../examples --outfile dist/visualize visualize.ts",
     "test": "bun test",
     "typecheck": "bun check",
-    "smoke:api": "bun smoke-api.ts"
+    "smoke:api": "bun smoke-api.ts",
+    "lint": "bun lint --no-script src visualize.ts visualize.test.ts smoke-api.ts",
+    "format": "bun fmt --no-script --print-width=160 src visualize.ts visualize.test.ts smoke-api.ts",
+    "test:standalone": "bun run build && VISUALIZE_BIN=./dist/visualize bun test"
   },
   "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^7"
+    "@types/bun": "1.5.0"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@resvg/resvg-js": "^2.6.2",
     "satori": "^0.63.2"
+  },
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "bun": ">=1.5.0 <2"
   }
 }
